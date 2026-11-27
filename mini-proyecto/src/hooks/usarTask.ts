@@ -1,8 +1,10 @@
 import { useState, useEffect, useCallback } from 'react';
 import { Task } from '../types/task.types';
 
-
-const API_URL = '';
+//Por cuestiones de tiempo el Backend fue creado con una "API REST minimalista en Node.js + Express + TypeScript" con una gran asistencia de IA Gemini
+//Si pruebas en el navegador web (localhost:8081): usa http://localhost:3000/api/tasks
+//Si pruebas en un teléfono Android físico (con Expo Go): usa la IP local de tu computadora en la red Wi-Fi
+const API_URL = 'http://localhost:3000/api/tasks';
 
 export const useTasks = () => {
   const [tasks, setTasks] = useState<Task[]>([]);

@@ -1,3 +1,5 @@
+//Se llama tarjeta (tarjetaTask) porque es el diseño del rectangulo donde aparece la informacion de las tareas/tasks
+//no se me viene ningun sinonimo en el momento de escribir esto xd
 import React from 'react';
 import { View, Text, TouchableOpacity } from 'react-native';
 import { Task } from '../types/task.types';

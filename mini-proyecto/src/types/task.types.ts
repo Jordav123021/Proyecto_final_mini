@@ -5,5 +5,5 @@ export interface Task {
   createdAt: string;
 }
 
-// Útil para crear tareas nuevas donde el ID y la fecha los genera el backend
+// Útil para crear tareas nuevas donde el ID y la fecha los genera el backend (Segun Gemini)
 export type CreateTaskDTO = Pick<Task, 'title'>;
