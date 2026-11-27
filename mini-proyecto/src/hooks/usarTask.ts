@@ -1,0 +1,90 @@
+import { useState, useEffect, useCallback } from 'react';
+import { Task } from '../types/task.types';
+
+
+const API_URL = '';
+
+export const useTasks = () => {
+  const [tasks, setTasks] = useState<Task[]>([]);
+  const [loading, setLoading] = useState<boolean>(true);
+  const [error, setError] = useState<string | null>(null);
+
+  // Obtener tareas (GET)
+  const fetchTasks = useCallback(async () => {
+    try {
+      setLoading(true);
+      setError(null);
+      const response = await fetch(API_URL);
+      if (!response.ok) throw new Error('Error al cargar las tareas');
+      const data: Task[] = await response.json();
+      setTasks(data);
+    } catch (err) {
+      setError(err instanceof Error ? err.message : 'Error desconocido');
+    } finally {
+      setLoading(false);
+    }
+  }, []);
+
+  // Crear tarea (POST)
+  const addTask = async (title: string) => {
+    if (!title.trim()) return;
+    try {
+      const response = await fetch(API_URL, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ title }),
+      });
+      if (!response.ok) throw new Error('No se pudo crear la tarea');
+      const newTask: Task = await response.json();
+      setTasks((prev) => [newTask, ...prev]);
+    } catch (err) {
+      setError('Error al guardar la tarea');
+    }
+  };
+
+  // Cambiar estado completado (PATCH) - Con actualización optimista
+  const toggleTask = async (id: string) => {
+    const taskToToggle = tasks.find((t) => t.id === id);
+    if (!taskToToggle) return;
+
+    // Actualiza la la UI inmediatamente para que se sienta rápida
+    setTasks((prev) =>
+      prev.map((t) => (t.id === id ? { ...t, completed: !t.completed } : t))
+    );
+
+    try {
+      await fetch(`${API_URL}/${id}`, {
+        method: 'PATCH',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ completed: !taskToToggle.completed }),
+      });
+    } catch {
+      // Si falla el backend, revertir el cambio
+      fetchTasks();
+    }
+  };
+
+  // Eliminar tarea (DELETE)
+  const deleteTask = async (id: string) => {
+    setTasks((prev) => prev.filter((t) => t.id !== id));
+    try {
+      await fetch(`${API_URL}/${id}`, { method: 'DELETE' });
+    } catch {
+      fetchTasks();
+    }
+  };
+
+  useEffect(() => {
+    fetchTasks();
+  }, [fetchTasks]);
+
+  return {
+    tasks,
+    loading,
+    error,
+    addTask,
+    toggleTask,
+    deleteTask,
+    refreshTasks: fetchTasks,
+  };
+};
