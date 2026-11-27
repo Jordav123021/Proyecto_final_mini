@@ -3,7 +3,7 @@ import { Task } from '../types/task.types';
 
 //Por cuestiones de tiempo el Backend fue creado con una "API REST minimalista en Node.js + Express + TypeScript" con una gran asistencia de IA Gemini
 //Si pruebas en el navegador web (localhost:8081): usa http://localhost:3000/api/tasks
-//Si pruebas en un teléfono Android físico (con Expo Go): usa la IP local de tu computadora en la red Wi-Fi
+//Si pruebas en un teléfono Android físico (con Expo Go): usa la IP local de tu computadora en la red Wi-Fi (Ipv4): http://TU_IP:3000/api/tasks
 const API_URL = 'http://localhost:3000/api/tasks';
 
 export const useTasks = () => {
