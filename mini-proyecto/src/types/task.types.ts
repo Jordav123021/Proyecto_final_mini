@@ -2,6 +2,7 @@ export interface Task {
   id: string;
   title: string;
   completed: boolean;
+  dueDate: string; // Formato 'YYYY-MM-DD'
   createdAt: string;
 }
 

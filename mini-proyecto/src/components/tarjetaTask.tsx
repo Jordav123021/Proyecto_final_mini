@@ -38,6 +38,7 @@ export const TaskCard: React.FC<TaskCardProps> = ({ task, onToggle, onDelete }) 
         >
           {task.title}
         </Text>
+        <Text className="text-xs text-slate-400 mt-1">Entrega: {task.dueDate}</Text>
       </TouchableOpacity>
 
       {/* Botón de eliminar */}

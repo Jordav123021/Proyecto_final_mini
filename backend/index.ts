@@ -17,6 +17,7 @@ interface Task {
   id: string;
   title: string;
   completed: boolean;
+  dueDate: string;
   createdAt: string;
 }
 
@@ -25,6 +26,7 @@ let tasks: Task[] = [
   {
     id: '1',
     title: 'Configurar React Native con NativeWind',
+    dueDate: new Date().toISOString().split('T')[0],
     completed: true,
     createdAt: new Date().toISOString(),
   },
@@ -37,7 +39,7 @@ app.get('/api/tasks', (_req: Request, res: Response) => {
 
 // POST /api/tasks
 app.post('/api/tasks', (req: Request, res: Response) => {
-  const { title } = req.body;
+  const { title, dueDate } = req.body;
   if (!title || typeof title !== 'string') {
     res.status(400).json({ error: 'El título es obligatorio' });
     return;
@@ -47,6 +49,7 @@ app.post('/api/tasks', (req: Request, res: Response) => {
     id: Date.now().toString(),
     title: title.trim(),
     completed: false,
+    dueDate: dueDate || new Date().toISOString().split('T')[0],
     createdAt: new Date().toISOString(),
   };
 
@@ -77,5 +80,5 @@ app.delete('/api/tasks/:id', (req: Request, res: Response) => {
 });
 
 app.listen(PORT, '0.0.0.0', () => {
-  console.log(`Servidor corriendo en http://localhost:${PORT}`);
+  console.log(`Servidor corriendo en http://0.0.0.0:${PORT}`);
 });

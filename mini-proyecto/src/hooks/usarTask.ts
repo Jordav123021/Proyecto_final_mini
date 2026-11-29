@@ -28,21 +28,27 @@ export const useTasks = () => {
   }, []);
 
   // Crear tarea (POST)
-  const addTask = async (title: string) => {
-    if (!title.trim()) return;
-    try {
-      const response = await fetch(API_URL, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ title }),
-      });
-      if (!response.ok) throw new Error('No se pudo crear la tarea');
-      const newTask: Task = await response.json();
-      setTasks((prev) => [newTask, ...prev]);
-    } catch (err) {
-      setError('Error al guardar la tarea');
-    }
-  };
+ const addTask = async (title: string, dueDate?: string) => {
+  try {
+    setError(null);
+    const today = new Date().toISOString().split('T')[0];
+    const response = await fetch(API_URL, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        title,
+        dueDate: dueDate?.trim() || today,
+      }),
+    });
+
+    if (!response.ok) throw new Error('Error al guardar la tarea');
+
+    const newTask: Task = await response.json();
+    setTasks((prev) => [newTask, ...prev]);
+  } catch (err) {
+    setError(err instanceof Error ? err.message : 'Error desconocido');
+  }
+};
 
   // Cambiar estado completado (PATCH) - Con actualización optimista
   const toggleTask = async (id: string) => {
