@@ -12,7 +12,7 @@ interface TaskCardProps {
 
 export const TaskCard: React.FC<TaskCardProps> = ({ task, onToggle, onDelete }) => {
   return (
-    <View className="flex-row items-center justify-between bg-white p-4 mb-3 rounded-2xl shadow-sm border border-slate-200">
+    <View className="flex-row items-center justify-between bg-white p-4 mb-3 rounded-2xl shadow-sm border border-slate-500">
       {/* marcar como completada */}
       <TouchableOpacity
         onPress={() => onToggle(task.id)}

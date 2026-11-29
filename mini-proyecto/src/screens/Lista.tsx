@@ -77,13 +77,13 @@ export const TasksScreen = () => {
             onChangeText={setInputText}
             placeholder="Nueva tarea..."
             placeholderTextColor="#94a3b8"
-            className="flex-1 bg-white px-4 py-3 rounded-xl border border-slate-200 text-slate-800 mr-2"
+            className="flex-1 bg-white px-4 py-3 rounded-xl border border-slate-400 text-slate-800 mr-2"
           />
 
           <TouchableOpacity
             onPress={handleCreate}
             activeOpacity={0.8}
-            className="bg-indigo-600 px-5 py-3 justify-center rounded-xl active:bg-indigo-700"
+            className="bg-yellow-600 px-5 py-3 justify-center rounded-xl active:bg-yellow-700"
           >
             <Text className="text-white font-semibold">Añadir</Text>
           </TouchableOpacity>

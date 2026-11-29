@@ -15,13 +15,13 @@ export const CalendarioScreen = () => {
     tasks.forEach((task) => {
       marks[task.dueDate] = {
         marked: true,
-        dotColor: task.completed ? '#10b981' : '#4f46e5',
+        dotColor: task.completed ? '#10b981' : '#ffa812',
       };
     });
     marks[selectedDate] = {
       ...marks[selectedDate],
       selected: true,
-      selectedColor: '#4f46e5',
+      selectedColor: '#c28d32',
     };
     return marks;
   }, [tasks, selectedDate]);
@@ -37,8 +37,8 @@ export const CalendarioScreen = () => {
           onDayPress={(day) => setSelectedDate(day.dateString)}
           markedDates={markedDates}
           theme={{
-            todayTextColor: '#4f46e5',
-            arrowColor: '#4f46e5',
+            todayTextColor: '#c28d32',
+            arrowColor: '#c28d32',
           }}
         />
       </View>

@@ -27,8 +27,8 @@ export const TemporizadorScreen = () => {
       <Text className="text-2xl font-bold text-slate-900 mt-4 mb-6">Modo Enfoque</Text>
 
       {/* Tarjeta del Temporizador */}
-      <View className="bg-white p-8 rounded-3xl items-center shadow-sm border border-slate-200 mb-6">
-        <Text className="text-xs uppercase tracking-widest text-indigo-600 font-bold mb-2">
+      <View className="bg-white p-8 rounded-3xl items-center shadow-sm border border-slate-600 mb-6">
+        <Text className="text-xs uppercase tracking-widest text-amber-600 font-bold mb-2">
           {activeTask ? `Enfocando en: ${activeTask.title}` : 'Sesión libre de 25 min'}
         </Text>
 
@@ -39,7 +39,7 @@ export const TemporizadorScreen = () => {
         <View className="flex-row gap-3 mt-2">
           <TouchableOpacity
             onPress={toggleTimer}
-            className={`px-6 py-3 rounded-xl ${isRunning ? 'bg-amber-500' : 'bg-indigo-600'}`}
+            className={`px-6 py-3 rounded-xl ${isRunning ? 'bg-rose-500' : 'bg-amber-600'}`}
           >
             <Text className="text-white font-bold text-base">
               {isRunning ? 'Pausar' : 'Iniciar'}
@@ -69,17 +69,17 @@ export const TemporizadorScreen = () => {
             <TouchableOpacity
               onPress={() => setSelectedTaskId(isSelected ? null : item.id)}
               className={`p-4 mb-2 rounded-xl border ${
-                isSelected ? 'bg-indigo-50 border-indigo-500' : 'bg-white border-slate-200'
+                isSelected ? 'bg-indigo-50 border-amber-500' : 'bg-white border-slate-200'
               }`}
             >
-              <Text className={isSelected ? 'text-indigo-700 font-bold' : 'text-slate-700'}>
+              <Text className={isSelected ? 'text-amber-700 font-bold' : 'text-slate-700'}>
                 {isSelected ? '🎯 ' : '○ '} {item.title}
               </Text>
             </TouchableOpacity>
           );
         }}
         ListEmptyComponent={
-          <Text className="text-center text-slate-400 mt-4">
+          <Text className="text-center text-amber-200 mt-4">
             ¡No tienes tareas pendientes!
           </Text>
         }

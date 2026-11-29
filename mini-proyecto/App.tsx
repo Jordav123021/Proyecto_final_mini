@@ -20,8 +20,12 @@ export default function App() {
         <Tab.Navigator
           screenOptions={({ route }) => ({
             headerShown: false,
-            tabBarActiveTintColor: '#4f46e5',
-            tabBarInactiveTintColor: '#94a3b8',
+            tabBarStyle: {
+            backgroundColor: '#fae5c0',
+            borderTopColor: '#f5be62',
+            },
+            tabBarActiveTintColor: '#faa20c',
+            tabBarInactiveTintColor: '#000000',
             tabBarIcon: ({ color, size }) => {
               const icons: Record<string, keyof typeof Ionicons.glyphMap> = {
                 Tareas: 'checkbox-outline',
